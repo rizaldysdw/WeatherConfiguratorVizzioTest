@@ -18,6 +18,19 @@ That's it — no additional setup required.
 
 `Lvl_Demo` is configured as both the editor startup map and the default game map, so it opens automatically when the project loads. If for any reason a different map opens, browse to `Content/WeatherConfigurator/Maps/Lvl_Demo` and open it manually.
 
+### If you clone this from Git instead of using the zip
+
+This repository stores all binary assets (`.uasset`, `.umap`, `.png`, `.fbx`) in **Git LFS**. You must have [Git LFS](https://git-lfs.com/) installed *before* cloning:
+
+```bash
+git lfs install
+git clone https://github.com/rizaldysdw/WeatherConfiguratorVizzioTest.git
+```
+
+Without LFS, every asset arrives as a ~130 byte text pointer instead of real content, and the project will open with an empty Content Browser. If that has already happened, it is recoverable — run `git lfs install` followed by `git lfs pull` in the repository root.
+
+The supplied zip contains the real files, so this step only applies to cloning.
+
 ### About the Sky Creator plugin
 
 The project uses the **Sky Creator** plugin (v1.41.3) for the underlying sky, atmosphere and weather VFX. It is bundled inside `Plugins/SkyCreatorPlugin/` and ships with **precompiled Win64 binaries**, so:
