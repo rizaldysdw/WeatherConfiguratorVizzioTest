@@ -27,7 +27,15 @@ git lfs install
 git clone https://github.com/rizaldysdw/WeatherConfiguratorVizzioTest.git
 ```
 
-Without LFS, every asset arrives as a ~130 byte text pointer instead of real content, and the project will open with an empty Content Browser. If that has already happened, it is recoverable — run `git lfs install` followed by `git lfs pull` in the repository root.
+Without LFS, every asset arrives as a ~130 byte text pointer instead of real content, and the project will open with an empty Content Browser.
+
+If that has already happened it is fully recoverable, and no data is lost — the pointers are just addresses. Run the bundled repair tool from the repository root:
+
+```
+Fix-UnrealLfsAssets.cmd
+```
+
+It detects stubbed assets, restores them from the local LFS cache, fetches anything missing from the remote, and verifies the result. Run it any time as a read-only health check; it only modifies files when something is actually broken. The manual equivalent is `git lfs install` followed by `git lfs pull`.
 
 The supplied zip contains the real files, so this step only applies to cloning.
 
